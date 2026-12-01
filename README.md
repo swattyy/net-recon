@@ -23,7 +23,7 @@ Built for lab environments and educational use.
 ## Installation
 
 ```bash
-git clone https://github.com/swatyy/net-recon.git
+git clone https://github.com/swattyy/net-recon.git
 cd net-recon
 pip install -r requirements.txt
 ```
