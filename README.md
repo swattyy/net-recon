@@ -1,5 +1,7 @@
 # net-recon
 
+[![CI](https://github.com/swattyy/net-recon/actions/workflows/ci.yml/badge.svg)](https://github.com/swattyy/net-recon/actions/workflows/ci.yml)
+
 **Network Reconnaissance Scanner** -- a Python CLI tool for host discovery and port scanning on local networks.
 
 Built for lab environments and educational use.
@@ -84,6 +86,16 @@ Found 4 live host(s). Scanning ports...
 
 Scan complete: 4 host(s), 12 open port(s)
 Results exported to results.json
+```
+
+## Running tests
+
+The tests mock all sockets and `ping` calls, so they never touch the network.
+
+```bash
+pip install -r requirements.txt pytest ruff
+ruff check .   # lint
+pytest         # unit tests
 ```
 
 ## Disclaimer
