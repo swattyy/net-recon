@@ -4,6 +4,7 @@
 import argparse
 import ipaddress
 import json
+import math
 import socket
 import subprocess
 import sys
@@ -51,11 +52,16 @@ class HostResult:
     open_ports: list[PortResult]
 
 
-def ping_host(ip: str, timeout: int) -> bool:
+def ping_host(ip: str, timeout: float) -> bool:
     is_windows = platform.system().lower() == "windows"
     param = "-n" if is_windows else "-c"
     timeout_flag = "-w" if is_windows else "-W"
-    timeout_val = str(timeout * 1000) if is_windows else str(timeout)
+    # Windows -w takes milliseconds. Linux -W takes seconds; round up so a
+    # sub-second timeout becomes 1 rather than 0.
+    if is_windows:
+        timeout_val = str(max(1, round(timeout * 1000)))
+    else:
+        timeout_val = str(max(1, math.ceil(timeout)))
     try:
         result = subprocess.run(
             ["ping", param, "1", timeout_flag, timeout_val, str(ip)],
@@ -112,7 +118,7 @@ def resolve_targets(target: str) -> list[str]:
             sys.exit(1)
 
 
-def discover_hosts(targets: list[str], timeout: int) -> list[str]:
+def discover_hosts(targets: list[str], timeout: float) -> list[str]:
     live_hosts: list[str] = []
 
     with Progress(
@@ -210,7 +216,7 @@ def main() -> None:
     targets = resolve_targets(args.target)
     console.print(f"[cyan]Scanning {len(targets)} address(es)...[/cyan]\n")
 
-    live_hosts = discover_hosts(targets, int(args.timeout))
+    live_hosts = discover_hosts(targets, args.timeout)
 
     if not live_hosts:
         console.print("[yellow]No live hosts found.[/yellow]")
