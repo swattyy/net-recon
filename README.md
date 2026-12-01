@@ -6,7 +6,7 @@
 
 Built for lab environments and educational use.
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey?style=flat)
 
@@ -48,6 +48,8 @@ python main.py 192.168.1.0/24 -t 0.5 -o scan.json
 
 ## Sample Output
 
+Illustrative scan of a lab /24 in which two hosts respond (`python main.py 192.168.1.0/24 -o results.json`):
+
 ```
                  __
    ____   ___  / /_      ________  _________  ____
@@ -58,33 +60,38 @@ python main.py 192.168.1.0/24 -t 0.5 -o scan.json
 
 Target:   192.168.1.0/24
 Timeout:  1.0s
-Started:  2026-04-08 14:32:01
+Started:  2026-12-01 14:18:59
 
 Scanning 254 address(es)...
 
-Found 4 live host(s). Scanning ports...
+  Discovering hosts (254/254)...
 
-        192.168.1.1 - Host is UP
-┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Port   ┃ State    ┃ Service       ┃
-┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 22     │ open     │ SSH           │
-│ 53     │ open     │ DNS           │
-│ 80     │ open     │ HTTP          │
-│ 443    │ open     │ HTTPS         │
-└────────┴──────────┴───────────────┘
+Found 2 live host(s). Scanning ports...
 
-      192.168.1.105 - Host is UP
-┏━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Port   ┃ State    ┃ Service       ┃
-┡━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 22     │ open     │ SSH           │
-│ 139    │ open     │ NetBIOS       │
-│ 445    │ open     │ SMB           │
-│ 3389   │ open     │ RDP           │
-└────────┴──────────┴───────────────┘
+  Scanning 192.168.1.105...
 
-Scan complete: 4 host(s), 12 open port(s)
+         192.168.1.1 - Host is UP
+┏━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Port     ┃ State      ┃ Service         ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ 22       │ open       │ SSH             │
+│ 53       │ open       │ DNS             │
+│ 80       │ open       │ HTTP            │
+│ 443      │ open       │ HTTPS           │
+└──────────┴────────────┴─────────────────┘
+
+        192.168.1.105 - Host is UP
+┏━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Port     ┃ State      ┃ Service         ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ 22       │ open       │ SSH             │
+│ 139      │ open       │ NetBIOS         │
+│ 445      │ open       │ SMB             │
+│ 3389     │ open       │ RDP             │
+└──────────┴────────────┴─────────────────┘
+
+Scan complete: 2 host(s), 8 open port(s)
+
 Results exported to results.json
 ```
 
@@ -106,7 +113,7 @@ pytest         # unit tests
 
 | Component | Technology |
 |-----------|-----------|
-| Language | Python 3.10+ |
+| Language | Python 3.11+ |
 | CLI | argparse |
 | Concurrency | concurrent.futures |
 | Output | rich |
